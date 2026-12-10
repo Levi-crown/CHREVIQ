@@ -3,8 +3,12 @@
 </p>
 
 <p align="center">
-  <b>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more.</b><br>
-  <sub>No sign-up. PNG and SVG. Light and dark mode.</sub>
+  <b><a href="https://chreviq.vercel.app">Open CHREVIQ: chreviq.vercel.app</a></b><br>
+  <sub>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more. No sign-up. PNG and SVG.</sub>
+</p>
+
+<p align="center">
+  <a href="https://chreviq.vercel.app"><img src="https://img.shields.io/badge/Make_your_QR_code-chreviq.vercel.app-e6338f?style=for-the-badge&logo=vercel&logoColor=white" alt="Make your QR code at chreviq.vercel.app"></a>
 </p>
 
 <br>
@@ -59,7 +63,7 @@
 
 ## About
 
-CHREVIQ is a free QR code maker. Pick what the code should do, type in your details, pick your colors and download it. The preview updates while you type, so you see the finished code before you save it.
+[CHREVIQ](https://chreviq.vercel.app) is a free QR code maker. Pick what the code should do, type in your details, pick your colors and download it. The preview updates while you type, so you see the finished code before you save it.
 
 Most QR sites hand you a code that runs through their own server. Stop paying, or let the site shut down, and every code you printed stops working. CHREVIQ writes your link, Wi-Fi password or contact straight into the code. There is nothing in between, so a printed code keeps working for as long as the paper lasts.
 
@@ -137,6 +141,10 @@ The site is React and TypeScript, built with Vite and styled with Tailwind CSS. 
 | 🧊 | 3D scene | [Three.js](https://threejs.org) · MIT |
 | ✏️ | Icons | [Lucide](https://lucide.dev) · ISC |
 | 🔤 | Fonts | [Outfit](https://fonts.google.com/specimen/Outfit) and [DM Mono](https://fonts.google.com/specimen/DM+Mono) · SIL Open Font License |
+
+## Try it
+
+Open **[chreviq.vercel.app](https://chreviq.vercel.app)** on your phone or computer. Nothing to install.
 
 ## Legal
 
