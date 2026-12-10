@@ -4,7 +4,8 @@
 
 <p align="center">
   <b><a href="https://chreviq.vercel.app">Open CHREVIQ: chreviq.vercel.app</a></b><br>
-  <sub>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more. No sign-up. PNG and SVG.</sub>
+  <sub>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more. No sign-up. PNG and SVG.</sub><br>
+  <sub>Hosted on a Vercel subdomain for now since I don't have the budget for a custom domain yet.</sub>
 </p>
 
 <p align="center">
@@ -145,6 +146,8 @@ The site is React and TypeScript, built with Vite and styled with Tailwind CSS. 
 ## Try it
 
 Open **[chreviq.vercel.app](https://chreviq.vercel.app)** on your phone or computer. Nothing to install.
+
+It's running on a Vercel subdomain for now since I don't have the budget to buy a custom domain yet.
 
 ## Legal
 
