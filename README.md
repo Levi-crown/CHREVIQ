@@ -4,7 +4,7 @@
 
 <p align="center">
   <b><a href="https://chreviq.vercel.app">Open CHREVIQ: chreviq.vercel.app</a></b><br>
-  <sub>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more. No sign-up. PNG and SVG.</sub><br>
+  <sub>A free QR code maker for links, Wi-Fi, contacts, payments and 16 more. No subscription. PNG and SVG.</sub><br>
   <sub>Hosted on a Vercel subdomain for now since I don't have the budget for a custom domain yet.</sub>
 </p>
 
@@ -70,7 +70,7 @@ Most QR sites hand you a code that runs through their own server. Stop paying, o
 
 Need a code that stops on purpose, like for a promo or a pass to one event? Give it an end date. After that day, anyone who scans it sees a page saying the code has expired.
 
-You don't make an account. Codes without an end date are never saved anywhere.
+No subscription or paid tier. Codes without an end date are never saved anywhere.
 
 ## What it can do
 
