@@ -1,0 +1,62 @@
+CHREVIQ - Proprietary License
+
+Copyright (c) 2026 Levi Crown. All rights reserved.
+
+This license covers the CHREVIQ QR code maker, including its source code, website, design,
+graphics, text, name and logo (together, "the Software").
+
+1. Ownership
+
+   The Software is owned by Levi Crown and is protected by copyright and other intellectual
+   property laws. It is licensed, not sold. No ownership rights are transferred to you.
+
+2. What you may do
+
+   You may use the official CHREVIQ website to make QR codes for your own personal or business
+   use. The QR codes you make are yours to print, share and use.
+
+3. What you may not do
+
+   Unless Levi Crown gives you written permission, you may not:
+
+   a. copy, reproduce, republish, re-upload or redistribute the Software, in whole or in part;
+   b. modify, translate, adapt or create derivative works of the Software;
+   c. decompile, disassemble, reverse engineer, or try to extract the source code of the
+      Software, except where applicable law expressly allows it despite this restriction;
+   d. sell, rent, lease, sublicense or otherwise make the Software available to others for any
+      commercial purpose;
+   e. remove, change or hide any copyright, trademark, attribution or other notices in the
+      Software;
+   f. get around, disable or interfere with any security, integrity or anti-tamper feature of
+      the Software;
+   g. use the name "CHREVIQ", its logo or its look to promote another product.
+
+4. Third-party components
+
+   The Software includes components owned by others, which are licensed under their own terms
+   and are not covered by this license. They include React (MIT), Three.js (MIT), Tailwind CSS
+   (MIT), Lucide icons (ISC), FastAPI (MIT), Segno (BSD-3-Clause), Pillow (MIT-CMU), and the
+   Outfit and DM Mono fonts (SIL Open Font License).
+
+5. Termination
+
+   This license ends automatically if you break any of its terms. When it ends, you must stop
+   using the Software and delete all copies you have.
+
+6. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+   BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+   NON-INFRINGEMENT. ALWAYS TEST A QR CODE WITH A PHONE BEFORE YOU PRINT IT.
+
+7. Limitation of liability
+
+   IN NO EVENT SHALL LEVI CROWN BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+   AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE, TO THE FULLEST EXTENT ALLOWED BY LAW.
+
+8. Governing law
+
+   This license is governed by the laws of the Republic of the Philippines.
+
+For permission requests, contact Levi Crown through https://github.com/Levi-crown.
