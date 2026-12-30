@@ -10,6 +10,12 @@ async function parseError(res: Response): Promise<string> {
   return `Request failed (${res.status})`
 }
 
+function checkResponse(res: Response) {
+  if (!res.headers.get('X-Made-By')?.startsWith('Levi-crown')) {
+    throw new Error('The CHREVIQ credit is missing. Get the original at github.com/Levi-crown/CHREVIQ.')
+  }
+}
+
 export async function fetchQRPreview(
   config: QRConfig,
   signal?: AbortSignal,
@@ -21,6 +27,7 @@ export async function fetchQRPreview(
     signal,
   })
   if (!res.ok) throw new Error(await parseError(res))
+  checkResponse(res)
   return (await res.json()) as QRPreviewResponse
 }
 
@@ -31,6 +38,7 @@ export async function downloadQRFile(config: QRConfig, format: 'png' | 'svg'): P
     body: JSON.stringify(config),
   })
   if (!res.ok) throw new Error(await parseError(res))
+  checkResponse(res)
 
   const blob = await res.blob()
   const disposition = res.headers.get('Content-Disposition') ?? ''

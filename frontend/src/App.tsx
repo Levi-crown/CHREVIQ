@@ -54,6 +54,7 @@ const ThreeBackground = lazy(() =>
 
 const DEVELOPER_NAME = 'Levi Crown'
 const DEVELOPER_GITHUB_URL = 'https://github.com/Levi-crown'
+const SOURCE_URL = 'https://github.com/Levi-crown/CHREVIQ'
 const DEVELOPER_GITHUB_LABEL = 'github.com/Levi-crown'
 const BUY_ME_A_COFFEE_URL = (import.meta.env.VITE_BMC_URL as string | undefined) || 'https://buymeacoffee.com/LevNotFound'
 
@@ -1553,6 +1554,18 @@ export default function App() {
                     Want one that stops on purpose, like for a promo or a pass to one event? Give it
                     an end date and it switches off on that day.
                   </p>
+                  <p>
+                    CHREVIQ is open source under the MIT License.{' '}
+                    <a
+                      href={SOURCE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--pink-text)] link-draw"
+                    >
+                      Read the code on GitHub
+                    </a>
+                    .
+                  </p>
                 </div>
 
                 <h2 className="mt-14 font-display text-[28px]">Four steps to a QR code</h2>
@@ -1598,6 +1611,7 @@ export default function App() {
                         ['Scans when scratched', 'Up to 15% damage, 30% with a logo'],
                         ['Files', 'PNG and SVG'],
                         ['Scan tracking', 'None'],
+                        ['License', 'MIT, open source'],
                       ].map(([term, value]) => (
                         <div key={term} className="fact-row">
                           <dt className="font-medium">{term}</dt>

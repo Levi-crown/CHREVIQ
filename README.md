@@ -70,7 +70,7 @@ Most QR sites hand you a code that runs through their own server. Stop paying, o
 
 Need a code that stops on purpose, like for a promo or a pass to one event? Give it an end date. After that day, anyone who scans it sees a page saying the code has expired.
 
-No subscription or paid tier. Codes without an end date are never saved anywhere.
+Free and open source, with no subscription or paid tier. Codes without an end date are never saved anywhere.
 
 ## What it can do
 
@@ -128,10 +128,9 @@ No subscription or paid tier. Codes without an end date are never saved anywhere
   <a href="https://threejs.org"><img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js"></a>
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
   <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"></a>
-  <a href="https://www.sqlite.org"><img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"></a>
 </p>
 
-The site is React and TypeScript, built with Vite and styled with Tailwind CSS. The 3D scene on the home page is Three.js. A Python server running FastAPI makes the codes with Segno and Pillow, and keeps the short links for codes with an end date in SQLite.
+The site is React and TypeScript, built with Vite and styled with Tailwind CSS. The 3D scene on the home page is Three.js. A Python server running FastAPI makes the codes with Segno and Pillow. Codes with an end date carry their data in a signed link, so there is no database.
 
 ## Credits
 
@@ -151,7 +150,7 @@ It's running on a Vercel subdomain for now since I don't have the budget to buy 
 
 ## Legal
 
-CHREVIQ is free to use. The source code is here for you to read, but it is not open source: you may not copy, change or republish it without permission. See the [License](LICENSE).
+CHREVIQ is free and open source under the [MIT License](LICENSE). You can use, change and share the code, as long as you keep the copyright notice.
 
 ## Contact
 

@@ -17,6 +17,12 @@ if (!fs.existsSync(templatePath)) {
 }
 const baseTemplate = fs.readFileSync(templatePath, 'utf8')
 
+const license = fs.readFileSync(path.join(frontendDir, '..', 'LICENSE'), 'utf8')
+const appSource = fs.readFileSync(path.join(frontendDir, 'src', 'App.tsx'), 'utf8')
+if (!license.includes('Levi Crown') || !appSource.includes('https://github.com/Levi-crown/CHREVIQ')) {
+  throw new Error('The CHREVIQ credit is missing. Keep the LICENSE and the link to github.com/Levi-crown/CHREVIQ.')
+}
+
 const SITE_URL = seoData.siteUrl.replace(/\/$/, '')
 const TODAY = new Date().toISOString().slice(0, 10)
 

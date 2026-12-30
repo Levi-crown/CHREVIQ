@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import expiry
+from . import expiry, meta
 from .qr_engine import generate_qr_png, generate_qr_svg
 from .schemas import QRPreviewResponse, QRRequest
 
@@ -30,6 +30,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+APP_INFO = meta.app_info()
+
+
+@app.middleware("http")
+async def add_app_info(request: Request, call_next):
+    response = await call_next(request)
+    response.headers[meta.HEADER] = APP_INFO
+    return response
 
 
 def _safe_filename(label: str, ext: str) -> str:

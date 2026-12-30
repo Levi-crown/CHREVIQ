@@ -34,4 +34,4 @@
 - Account required: No
 - Expiration: Static codes never expire; optional expiry (7d, 1m, 3m, 6m, 1y) available for link-based codes
 - Exports: High-resolution PNG and print-ready vector SVG
-- Source code: https://github.com/Levi-crown/CHREVIQ
+- Source code: https://github.com/Levi-crown/CHREVIQ (MIT License)
