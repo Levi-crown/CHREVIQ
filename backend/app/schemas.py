@@ -159,7 +159,7 @@ class QRRequest(BaseModel):
     # Optional rasterized PNG data URL (sent by frontend when user uploads an SVG logo)
     logo_png_data_url: str | None = None
     logo_scale: float = Field(default=0.22, ge=0.12, le=0.28)
-    logo_shape: Literal["square", "circle"] = "square"
+    logo_shape: Literal["auto", "square", "circle"] = "auto"
     size: int = Field(default=1024, ge=256, le=2048)
 
     @field_validator("fg_color")

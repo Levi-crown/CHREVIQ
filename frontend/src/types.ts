@@ -151,7 +151,7 @@ export interface QRConfig {
   logo_data_url: string | null
   logo_png_data_url: string | null
   logo_scale: number
-  logo_shape: 'square' | 'circle'
+  logo_shape: 'auto' | 'square' | 'circle'
   size: number
 }
 

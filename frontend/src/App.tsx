@@ -114,7 +114,7 @@ const DEFAULT_CONFIG: QRConfig = {
   logo_data_url: null,
   logo_png_data_url: null,
   logo_scale: 0.22,
-  logo_shape: 'square',
+  logo_shape: 'auto',
   size: 1024,
 }
 
@@ -1310,9 +1310,7 @@ export default function App() {
                             <img
                               src={config.logo_data_url}
                               alt="Selected center logo"
-                              className={`w-10 h-10 object-cover bg-white border border-black/10 shrink-0 ${
-                                config.logo_shape === 'circle' ? 'rounded-full' : 'rounded-lg'
-                              }`}
+                              className="w-10 h-10 object-contain bg-white border border-black/10 shrink-0 rounded-lg"
                             />
                             <div className="min-w-0 flex-1">
                               <div className="text-[14px] font-medium truncate">{logoName ?? 'Custom logo'}</div>
@@ -1325,9 +1323,10 @@ export default function App() {
                               </button>
                             </div>
                           </div>
-                          <div role="radiogroup" aria-label="Logo shape" className="grid grid-cols-2 gap-2">
+                          <div role="radiogroup" aria-label="Logo shape" className="grid grid-cols-3 gap-2">
                             {(
                               [
+                                ['auto', 'Auto'],
                                 ['square', 'Box'],
                                 ['circle', 'Circle'],
                               ] as const
@@ -1340,12 +1339,14 @@ export default function App() {
                                 onClick={() => setConfig((prev) => ({ ...prev, logo_shape: value }))}
                                 className="type-key !min-h-9 !flex-row"
                               >
-                                <span
-                                  aria-hidden="true"
-                                  className={`w-3.5 h-3.5 border-[1.5px] border-current ${
-                                    value === 'circle' ? 'rounded-full' : 'rounded-[3px]'
-                                  }`}
-                                />
+                                {value !== 'auto' && (
+                                  <span
+                                    aria-hidden="true"
+                                    className={`w-3.5 h-3.5 border-[1.5px] border-current ${
+                                      value === 'circle' ? 'rounded-full' : 'rounded-[3px]'
+                                    }`}
+                                  />
+                                )}
                                 {text}
                               </button>
                             ))}

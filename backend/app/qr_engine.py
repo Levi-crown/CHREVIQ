@@ -5,11 +5,11 @@ import io
 import re
 from datetime import datetime
 from urllib.parse import quote, urlencode
-from xml.sax.saxutils import escape as xml_escape
 
 import segno
-from PIL import Image, ImageChops, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 
+from . import logo
 from .schemas import QRRequest
 
 DATA_URL_RE = re.compile(r"^data:(?P<mime>image/[a-zA-Z0-9.+-]+);base64,(?P<data>[A-Za-z0-9+/=\s]+)$")
@@ -402,6 +402,8 @@ def _make_qr(payload: str, has_logo: bool) -> tuple[segno.QRCode, str]:
     # Level H (30% error recovery) guarantees reliable scanning when a logo covers the center.
     ec = "h" if has_logo else "m"
     qr = segno.make(payload, error=ec, micro=False)
+    if has_logo and qr.version < 3:
+        qr = segno.make(payload, error=ec, micro=False, version=3)  # smaller codes have no room for a logo
     return qr, ec.upper()
 
 
@@ -418,13 +420,29 @@ def _parse_data_url(data_url: str | None) -> tuple[str, bytes] | None:
     return mime, base64.b64decode(raw_b64)
 
 
+def _fit_logo(
+    req: QRRequest, qr: segno.QRCode, data_url: str | None
+) -> tuple[Image.Image, float, float] | None:
+    """Clear the modules under the logo. Returns (logo, width, height), sizes in modules."""
+    parsed = _parse_data_url(data_url)
+    if parsed is None:
+        return None
+    bg = "#FFFFFF" if req.bg_color == "transparent" else req.bg_color
+    img, is_round = logo.prepare(parsed[1], req.logo_shape, _hex_to_rgb(req.fg_color), _hex_to_rgb(bg))
+    width, height, cells = logo.place(len(qr.matrix), req.logo_scale, img, is_round)
+    for row, col in cells:
+        qr.matrix[row][col] = 0
+    return img, width, height
+
+
 def generate_qr_svg(
     req: QRRequest, encoded: tuple[str, str] | None = None
 ) -> tuple[str, str, str, str, int, float, bool]:
     # encoded: (payload, label) to use instead of the static payload, e.g. an expiring short link
     payload, label = encoded or build_static_payload(req)
-    has_logo = bool(req.logo_data_url)
-    qr, ec_label = _make_qr(payload, has_logo)
+    logo_source = req.logo_png_data_url or req.logo_data_url
+    qr, ec_label = _make_qr(payload, bool(logo_source))
+    fitted = _fit_logo(req, qr, logo_source)
     contrast_ratio, contrast_ok = compute_contrast(req.fg_color, req.bg_color)
 
     border = 3
@@ -453,45 +471,25 @@ def generate_qr_svg(
             1,
         )
 
-    # Embed centered logo with protective rounded cutout badge if provided
-    if has_logo and req.logo_data_url:
-        parsed = _parse_data_url(req.logo_data_url)
-        if parsed is not None:
-            logo_side = matrix_size * req.logo_scale
-            pad = logo_side * 0.08
-            badge_side = logo_side + pad * 2
-            center = total_units / 2.0
-            bx = center - badge_side / 2.0
-            by = center - badge_side / 2.0
-            lx = center - logo_side / 2.0
-            ly = center - logo_side / 2.0
-            circle = req.logo_shape == "circle"
-            radius = badge_side / 2.0 if circle else badge_side * 0.22
-            inner_radius = logo_side / 2.0 if circle else logo_side * 0.18
-            badge_fill = "#FFFFFF" if req.bg_color == "transparent" else req.bg_color
-            safe_href = xml_escape(req.logo_data_url.strip(), {'"': "&quot;"})
-
-            # Image fills the shape (slice = cover) and is clipped to it, so any aspect ratio fits.
-            logo_overlay = (
-                f'<g class="qrgen-logo">'
-                f'<clipPath id="qrgen-logo-clip"><rect x="{lx:.3f}" y="{ly:.3f}" '
-                f'width="{logo_side:.3f}" height="{logo_side:.3f}" '
-                f'rx="{inner_radius:.3f}" ry="{inner_radius:.3f}" /></clipPath>'
-                f'<rect x="{bx:.3f}" y="{by:.3f}" width="{badge_side:.3f}" height="{badge_side:.3f}" '
-                f'rx="{radius:.3f}" ry="{radius:.3f}" fill="{badge_fill}" />'
-                f'<image x="{lx:.3f}" y="{ly:.3f}" width="{logo_side:.3f}" height="{logo_side:.3f}" '
-                f'href="{safe_href}" preserveAspectRatio="xMidYMid slice" clip-path="url(#qrgen-logo-clip)" />'
-                f"</g>"
-            )
-            svg_str = svg_str.replace("</svg>", f"{logo_overlay}</svg>")
+    if fitted:
+        img, width, height = fitted
+        png = io.BytesIO()
+        img.save(png, format="PNG", optimize=True)
+        href = "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()
+        overlay = (
+            f'<image class="qrgen-logo" x="{(total_units - width) / 2:.3f}" y="{(total_units - height) / 2:.3f}" '
+            f'width="{width:.3f}" height="{height:.3f}" href="{href}" />'
+        )
+        svg_str = svg_str.replace("</svg>", f"{overlay}</svg>")
 
     return svg_str, payload, label, ec_label, int(qr.version), contrast_ratio, contrast_ok
 
 
 def generate_qr_png(req: QRRequest, encoded: tuple[str, str] | None = None) -> tuple[bytes, str]:
     payload, label = encoded or build_static_payload(req)
-    has_logo = bool(req.logo_png_data_url or req.logo_data_url)
-    qr, _ = _make_qr(payload, has_logo)
+    logo_source = req.logo_png_data_url or req.logo_data_url
+    qr, _ = _make_qr(payload, bool(logo_source))
+    fitted = _fit_logo(req, qr, logo_source)
 
     border = 3
     matrix_w = qr.symbol_size(scale=1, border=0)[0]
@@ -515,51 +513,16 @@ def generate_qr_png(req: QRRequest, encoded: tuple[str, str] | None = None) -> t
                 x1 = x0 + module_px - 1
                 draw.rectangle((x0, y0, x1, y1), fill=fg_rgba)
 
-    # Composite centered logo if available (prefer rasterized PNG if user uploaded SVG)
-    logo_source = req.logo_png_data_url or req.logo_data_url
-    parsed = _parse_data_url(logo_source)
-    if parsed is not None:
-        mime, raw_bytes = parsed
-        if mime != "image/svg+xml":
-            try:
-                logo_img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
-                inner_px = matrix_w * module_px
-                logo_box = int(inner_px * req.logo_scale)
-                pad = max(4, int(logo_box * 0.08))
-                badge_size = logo_box + pad * 2
-                circle = req.logo_shape == "circle"
-                badge_radius = badge_size // 2 if circle else int(badge_size * 0.22)
-
-                # Cover-fit to a square, then clip to the chosen shape so any aspect ratio fits
-                logo_img = ImageOps.fit(logo_img, (logo_box, logo_box), Image.Resampling.LANCZOS)
-                mask = Image.new("L", (logo_box, logo_box), 0)
-                inner_radius = logo_box // 2 if circle else int(logo_box * 0.18)
-                ImageDraw.Draw(mask).rounded_rectangle(
-                    (0, 0, logo_box - 1, logo_box - 1), radius=inner_radius, fill=255
-                )
-                logo_img.putalpha(ImageChops.multiply(logo_img.getchannel("A"), mask))
-
-                # Draw protective rounded badge
-                cx = actual_px // 2
-                cy = actual_px // 2
-                bx0 = cx - badge_size // 2
-                by0 = cy - badge_size // 2
-                bx1 = bx0 + badge_size
-                by1 = by0 + badge_size
-                badge_rgba = (255, 255, 255, 255) if req.bg_color == "transparent" else bg_rgba
-                draw.rounded_rectangle((bx0, by0, bx1, by1), radius=badge_radius, fill=badge_rgba)
-
-                # Paste logo centered inside badge
-                lx = cx - logo_img.width // 2
-                ly = cy - logo_img.height // 2
-                img.alpha_composite(logo_img, dest=(lx, ly))
-            except Exception:
-                # If an unsupported image slipped through, still return valid QR code
-                pass
-
     # Resize smoothly to requested exact pixel size if slightly smaller
     if actual_px != target_px:
         img = img.resize((target_px, target_px), Image.Resampling.NEAREST)
+
+    if fitted:  # after the resize, so the logo stays smooth
+        logo_img, width, height = fitted
+        unit = target_px / total_modules
+        size = (round(width * unit), round(height * unit))
+        logo_img = logo_img.resize(size, Image.Resampling.LANCZOS)
+        img.alpha_composite(logo_img, ((target_px - size[0]) // 2, (target_px - size[1]) // 2))
 
     out = io.BytesIO()
     img.save(out, format="PNG", optimize=True)
