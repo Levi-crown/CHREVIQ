@@ -1,0 +1,17 @@
+{
+  "name": "CHREVIQ — Free Static QR Code Generator",
+  "short_name": "CHREVIQ",
+  "description": "Free static QR code generator for 20 formats with custom colors, logos, PNG and SVG exports. Never expires, no sign-up.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f8",
+  "theme_color": "#faf7f8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

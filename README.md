@@ -151,7 +151,7 @@ It's running on a Vercel subdomain for now since I don't have the budget to buy 
 
 ## Legal
 
-CHREVIQ is free to use, but it is not open source, and the source code is not published here. See the [License](LICENSE).
+CHREVIQ is free to use. The source code is here for you to read, but it is not open source: you may not copy, change or republish it without permission. See the [License](LICENSE).
 
 ## Contact
 

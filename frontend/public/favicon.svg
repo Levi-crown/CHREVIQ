@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 40 40" shape-rendering="crispEdges">
+  <style>
+    .ink { fill: #1e1a1d; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #f4ece4; } }
+  </style>
+  <path class="ink" d="M0 0H28V8H24V4H4V24H24V20H28V28H0Z"/>
+  <rect x="8" y="8" width="12" height="12" fill="#ff48b0"/>
+  <rect x="28" y="28" width="4" height="4" fill="#ff48b0"/>
+</svg>

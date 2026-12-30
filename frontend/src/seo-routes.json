@@ -1,0 +1,339 @@
+{
+  "siteUrl": "https://chreviq.vercel.app",
+  "siteName": "CHREVIQ",
+  "ogImage": "https://chreviq.vercel.app/og-image.png",
+  "developer": {
+    "name": "Levi Crown",
+    "url": "https://github.com/Levi-crown"
+  },
+  "coreRoutes": [
+    {
+      "path": "/",
+      "tab": "home",
+      "priority": "1.0",
+      "changefreq": "weekly",
+      "title": "CHREVIQ — Free QR Code Generator (No Expiry, No Sign-up)",
+      "description": "Free static QR code generator for links, Wi-Fi, contacts, WhatsApp, payments, reviews and 14 more types. Custom colors and logo, PNG and SVG exports, never expires and no sign-up required.",
+      "h1": "A free QR code for anything you share",
+      "lead": "Links, Wi-Fi, contacts, payments, reviews and 15 more. Type it in, pick your colors and download a print-ready static QR code in seconds."
+    },
+    {
+      "path": "/create",
+      "tab": "create",
+      "priority": "0.9",
+      "changefreq": "weekly",
+      "title": "Create a Free QR Code — CHREVIQ Static QR Generator",
+      "description": "Generate custom static QR codes for 20 formats with custom colors, centered logo, contrast checking, optional expiry dates, and instant PNG or SVG download. Free, no account needed.",
+      "h1": "QR code generator",
+      "lead": "Pick a type, fill in the details and download. Your code updates as you type."
+    },
+    {
+      "path": "/about",
+      "tab": "about",
+      "priority": "0.7",
+      "changefreq": "monthly",
+      "title": "About CHREVIQ — Free QR Code Maker That Never Expires",
+      "description": "Learn how CHREVIQ writes your link, Wi-Fi password or contact directly into a static QR code with no subscription trap, no forced redirects and no scan tracking.",
+      "h1": "About CHREVIQ, the QR code maker that stays put",
+      "lead": "CHREVIQ writes your link, password or contact straight into the code with no middleman, so printed codes keep scanning forever."
+    }
+  ],
+  "typeRoutes": [
+    {
+      "type": "url",
+      "path": "/url-qr-code-generator",
+      "title": "Free URL QR Code Generator (No Expiry) — CHREVIQ",
+      "description": "Turn any website, menu, store or landing page link into a permanent static QR code. Custom colors, logo in the center, PNG and SVG download, free with no sign-up.",
+      "h1": "Free URL & Link QR Code Generator",
+      "lead": "Paste any link for your website, online shop or digital menu. Encoded directly in the QR code so it never expires.",
+      "faq": [
+        {
+          "q": "Will my URL QR code expire after 14 days?",
+          "a": "No. CHREVIQ encodes your link directly into a static QR code with no paid redirect middleman, so it works forever unless you voluntarily choose an expiry date."
+        },
+        {
+          "q": "Can I download the URL QR code in SVG for printing?",
+          "a": "Yes. Export crisp vector SVG files for posters, menus, packaging and tarpaulins, or high-resolution PNG files for digital use."
+        }
+      ]
+    },
+    {
+      "type": "wifi",
+      "path": "/wifi-qr-code-generator",
+      "title": "Free Wi-Fi QR Code Generator (Scan to Connect) — CHREVIQ",
+      "description": "Create a free Wi-Fi QR code for WPA/WPA2/WPA3, WEP or open networks. Guests scan to join instantly without typing your password. Works offline and never expires.",
+      "h1": "Free Wi-Fi QR Code Generator",
+      "lead": "Let guests, customers or cafe visitors join your Wi-Fi in one scan without spelling out passwords. Works completely offline.",
+      "faq": [
+        {
+          "q": "Does a Wi-Fi QR code store my password on a server?",
+          "a": "No. Your network name and password are written directly into the QR pattern using the standard WIFI format and never stored in any database."
+        },
+        {
+          "q": "Does it work on both iPhone and Android?",
+          "a": "Yes. Built-in cameras on modern iOS and Android phones automatically prompt to join the Wi-Fi network when scanned."
+        }
+      ]
+    },
+    {
+      "type": "vcard",
+      "path": "/vcard-qr-code-generator",
+      "title": "Free vCard & Contact QR Code Generator — CHREVIQ",
+      "description": "Make a digital business card QR code with your name, phone, email, company and website. People scan to save your contact instantly. Free, static, no sign-up.",
+      "h1": "Free vCard & Contact QR Code Generator",
+      "lead": "Put your name, phone, email, company and website into a scannable contact card for business cards, badges and resumes.",
+      "faq": [
+        {
+          "q": "Does the recipient need an app to save my contact?",
+          "a": "No. Scanning a standard vCard QR code opens the native Contacts sheet on iOS and Android so they can save your details in one tap."
+        },
+        {
+          "q": "Does a vCard QR code work without internet?",
+          "a": "Yes. All contact details are stored directly inside the QR matrix, so it scans even in offline conference halls."
+        }
+      ]
+    },
+    {
+      "type": "whatsapp",
+      "path": "/whatsapp-qr-code-generator",
+      "title": "Free WhatsApp QR Code Generator (Pre-filled Message) — CHREVIQ",
+      "description": "Generate a free WhatsApp QR code with your phone number and optional pre-filled message. Ideal for shops, flyers and customer support. No expiry, no account.",
+      "h1": "Free WhatsApp QR Code Generator",
+      "lead": "Start a WhatsApp chat with one scan, complete with an optional pre-filled inquiry or order message.",
+      "faq": [
+        {
+          "q": "Can I pre-fill a message in the WhatsApp QR code?",
+          "a": "Yes. Add any starter message and WhatsApp opens with that text already typed in the chat box."
+        },
+        {
+          "q": "What phone number format should I use?",
+          "a": "Include your country code (for example +63 or +1) so international and local scanners reach the right chat."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "path": "/text-qr-code-generator",
+      "title": "Free Plain Text QR Code Generator (Offline) — CHREVIQ",
+      "description": "Encode up to 2,000 characters of plain text, notes, serial numbers or instructions into a permanent offline QR code. Free PNG and SVG download.",
+      "h1": "Free Plain Text QR Code Generator",
+      "lead": "Encode notes, serial numbers, instructions or messages up to 2,000 characters. Reads instantly even with no internet connection.",
+      "faq": [
+        {
+          "q": "How much text fits inside a QR code?",
+          "a": "CHREVIQ supports up to 2,000 characters per text QR code, automatically adjusting version and error correction."
+        }
+      ]
+    },
+    {
+      "type": "email",
+      "path": "/email-qr-code-generator",
+      "title": "Free Email QR Code Generator (Pre-filled Subject & Body) — CHREVIQ",
+      "description": "Create a mailto QR code that opens a new email pre-addressed to you with a subject and message. Free, static, custom colors and logo.",
+      "h1": "Free Email QR Code Generator",
+      "lead": "Let customers, leads or attendees start a pre-addressed email to you with a single scan.",
+      "faq": [
+        {
+          "q": "Can I pre-fill the subject line and email body?",
+          "a": "Yes. Fill in the optional subject and message fields so scanners only have to tap Send."
+        }
+      ]
+    },
+    {
+      "type": "phone",
+      "path": "/phone-qr-code-generator",
+      "title": "Free Phone Number QR Code Generator (Tap to Call) — CHREVIQ",
+      "description": "Create a free click-to-call QR code for your business hotline, flyer or storefront sign. Static tel: QR code that never expires.",
+      "h1": "Free Phone Call QR Code Generator",
+      "lead": "Turn your phone number into a scannable call-now QR code for flyers, storefronts and delivery boxes.",
+      "faq": [
+        {
+          "q": "Does scanning immediately dial the number?",
+          "a": "Phones display a confirmation prompt with your number so the user can tap once to place the call safely."
+        }
+      ]
+    },
+    {
+      "type": "sms",
+      "path": "/sms-qr-code-generator",
+      "title": "Free SMS Text Message QR Code Generator — CHREVIQ",
+      "description": "Generate an SMS QR code with your recipient number and pre-filled text message. Works offline without apps. Free PNG and SVG download.",
+      "h1": "Free SMS QR Code Generator",
+      "lead": "Open the scanner's SMS app pre-filled with your number and message—great for inquiries, opt-ins and feedback.",
+      "faq": [
+        {
+          "q": "Does an SMS QR code require mobile data?",
+          "a": "No. It opens the phone's built-in Messages app using standard SMS."
+        }
+      ]
+    },
+    {
+      "type": "location",
+      "path": "/location-qr-code-generator",
+      "title": "Free Location & Map Pin QR Code Generator — CHREVIQ",
+      "description": "Drop a map pin using latitude, longitude or a place name in a free static QR code. Perfect for invitations, event posters and storefronts.",
+      "h1": "Free Location & Map Pin QR Code Generator",
+      "lead": "Share an exact GPS coordinate or venue pin so visitors can open it straight in their map app.",
+      "faq": [
+        {
+          "q": "Can I use GPS coordinates or a place label?",
+          "a": "Yes. Enter latitude and longitude, or add a place name query for easy pin labeling."
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "path": "/event-qr-code-generator",
+      "title": "Free Calendar Event QR Code Generator (iCal) — CHREVIQ",
+      "description": "Create an event QR code that adds your date, time, venue and description directly to Apple Calendar, Google Calendar or Outlook. Free and offline.",
+      "h1": "Free Calendar Event QR Code Generator",
+      "lead": "Let attendees scan a poster or invite to save your event title, date, time and venue directly into their calendar.",
+      "faq": [
+        {
+          "q": "Which calendar apps support event QR codes?",
+          "a": "Standard VEVENT iCalendar QR codes work across Apple Calendar, Google Calendar and Outlook."
+        }
+      ]
+    },
+    {
+      "type": "social",
+      "path": "/social-media-qr-code-generator",
+      "title": "Free Social Media QR Code Generator (IG, TikTok, FB, X, YT) — CHREVIQ",
+      "description": "Make a free QR code for Instagram, TikTok, Facebook, X, YouTube, LinkedIn, GitHub, Discord, Spotify and 17 more platforms. Custom logo and colors, never expires.",
+      "h1": "Free Social Media QR Code Generator",
+      "lead": "Generate a permanent QR code for Instagram, TikTok, Facebook, YouTube, LinkedIn, GitHub, Telegram, Discord and 18+ more platforms.",
+      "faq": [
+        {
+          "q": "How many social platforms are supported?",
+          "a": "CHREVIQ supports 26 platforms including Instagram, Facebook, TikTok, X, YouTube, LinkedIn, GitHub, Telegram, Threads, Spotify, Discord, Messenger, PayPal and more."
+        }
+      ]
+    },
+    {
+      "type": "crypto",
+      "path": "/crypto-qr-code-generator",
+      "title": "Free Crypto Wallet QR Code Generator (BTC, ETH, SOL) — CHREVIQ",
+      "description": "Create a free crypto payment QR code for Bitcoin, Ethereum, Solana, Litecoin, Dogecoin, Bitcoin Cash, Monero or Dash with optional amount and label.",
+      "h1": "Free Crypto Wallet QR Code Generator",
+      "lead": "Share your Bitcoin, Ethereum, Solana, Litecoin, Dogecoin, Monero, Bitcoin Cash or Dash wallet address cleanly without copy-paste errors.",
+      "faq": [
+        {
+          "q": "Is my crypto address sent to a third-party payment processor?",
+          "a": "No. Your wallet URI is encoded directly into the static QR code with zero intermediaries or fees."
+        }
+      ]
+    },
+    {
+      "type": "app",
+      "path": "/app-store-qr-code-generator",
+      "title": "Free App Store & Google Play QR Code Generator — CHREVIQ",
+      "description": "Generate a free QR code linking directly to your iOS App Store or Google Play app listing. Custom colors and logo, print-ready SVG and PNG.",
+      "h1": "Free App Store & Play Store QR Code Generator",
+      "lead": "Send mobile users straight to your Apple App Store or Google Play Store listing from posters, packaging and pitch decks.",
+      "faq": [
+        {
+          "q": "Does this support both Apple App Store and Google Play?",
+          "a": "Yes. Choose Apple App Store or Google Play and enter your app ID or package name."
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "path": "/google-review-qr-code-generator",
+      "title": "Free Google Review QR Code Generator (No Expiry) — CHREVIQ",
+      "description": "Make a free Google Review QR code from your Google Place ID so customers land straight on your 5-star review box. Great for cafes, clinics and shops.",
+      "h1": "Free Google Review QR Code Generator",
+      "lead": "Turn table tents, receipts and counter cards into instant Google Reviews—opens your Google review form directly.",
+      "faq": [
+        {
+          "q": "How do I get my Google Place ID?",
+          "a": "Look up your business in Google's Place ID Finder tool and paste the Place ID directly into CHREVIQ."
+        }
+      ]
+    },
+    {
+      "type": "directions",
+      "path": "/directions-qr-code-generator",
+      "title": "Free Google Maps Directions QR Code Generator — CHREVIQ",
+      "description": "Generate a free QR code that launches turn-by-turn driving, walking, transit or cycling directions to your shop or venue. Static and permanent.",
+      "h1": "Free Directions QR Code Generator",
+      "lead": "Let visitors scan and launch instant turn-by-turn driving, walking, transit or cycling directions to your address.",
+      "faq": [
+        {
+          "q": "Can I choose driving, walking or transit directions?",
+          "a": "Yes. Select driving, walking, public transit or bicycling mode before downloading your QR code."
+        }
+      ]
+    },
+    {
+      "type": "zoom",
+      "path": "/zoom-qr-code-generator",
+      "title": "Free Zoom Meeting QR Code Generator — CHREVIQ",
+      "description": "Turn a Zoom Meeting ID and passcode into a scannable join link QR code for slides, classrooms and webinars. Free, optional expiry date.",
+      "h1": "Free Zoom Meeting QR Code Generator",
+      "lead": "Put your Zoom Meeting ID and optional passcode into a QR code so attendees join from phones or tablets in seconds.",
+      "faq": [
+        {
+          "q": "Can I make a Zoom QR code expire after the webinar?",
+          "a": "Yes. Pick an optional expiry window from 7 days to 1 year, or keep it permanent."
+        }
+      ]
+    },
+    {
+      "type": "facetime",
+      "path": "/facetime-qr-code-generator",
+      "title": "Free FaceTime QR Code Generator (Video or Audio) — CHREVIQ",
+      "description": "Create a free FaceTime video or FaceTime Audio call QR code using an Apple ID email or phone number. Static QR code that never expires.",
+      "h1": "Free FaceTime QR Code Generator",
+      "lead": "Start a FaceTime video or audio call with a single scan using your Apple ID email or phone number.",
+      "faq": [
+        {
+          "q": "Does it support FaceTime Audio only?",
+          "a": "Yes. Toggle Audio Only if you want the scan to start a voice-only FaceTime call."
+        }
+      ]
+    },
+    {
+      "type": "skype",
+      "path": "/skype-qr-code-generator",
+      "title": "Free Skype Call & Chat QR Code Generator — CHREVIQ",
+      "description": "Generate a free Skype QR code to start a voice call or chat directly with your Skype username. Custom colors, logo, PNG and SVG.",
+      "h1": "Free Skype QR Code Generator",
+      "lead": "Create a direct Skype call or chat QR code from your Skype username in seconds.",
+      "faq": [
+        {
+          "q": "Can I pick between Skype call and Skype chat?",
+          "a": "Yes. Select Call or Chat and CHREVIQ generates the right skype: URI automatically."
+        }
+      ]
+    },
+    {
+      "type": "upi",
+      "path": "/upi-qr-code-generator",
+      "title": "Free UPI Payment QR Code Generator (GPay, PhonePe, Paytm) — CHREVIQ",
+      "description": "Create a free UPI QR code with your UPI ID (VPA), payee name, optional fixed amount and note. Works with Google Pay, PhonePe, Paytm and BHIM.",
+      "h1": "Free UPI Payment QR Code Generator",
+      "lead": "Accept instant payments via GPay, PhonePe, Paytm or any UPI app with optional pre-filled amount and note.",
+      "faq": [
+        {
+          "q": "Does CHREVIQ take any fee on UPI payments?",
+          "a": "Zero fees. The QR code uses the standard upi://pay specification directly to your VPA."
+        }
+      ]
+    },
+    {
+      "type": "bank",
+      "path": "/bank-transfer-qr-code-generator",
+      "title": "Free Bank Transfer QR Code Generator (IBAN / EPC / Local) — CHREVIQ",
+      "description": "Generate a free bank transfer QR code with recipient name, bank, account or IBAN, BIC, currency, amount and payment reference. Free PNG & SVG.",
+      "h1": "Free Bank Transfer QR Code Generator",
+      "lead": "Share your bank transfer details cleanly on invoices and checkout counters so customers never mistype an account number.",
+      "faq": [
+        {
+          "q": "Can I include an invoice reference and fixed amount?",
+          "a": "Yes. Fill in the optional amount, currency and reference fields to pre-populate payment details."
+        }
+      ]
+    }
+  ]
+}

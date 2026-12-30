@@ -1,0 +1,37 @@
+# CHREVIQ — Free Static QR Code Generator
+
+> CHREVIQ (https://chreviq.vercel.app/) is a free, open-source static QR code generator that encodes data directly into the QR code matrix so printed codes never expire, require no account or subscription, and include zero scan tracking.
+
+## Core Pages
+- [Home](https://chreviq.vercel.app/): Overview of CHREVIQ and all 20 supported QR code types.
+- [QR Code Generator](https://chreviq.vercel.app/create): Interactive generator with live preview, color contrast check, logo embedding, optional expiry dates, and PNG/SVG download.
+- [About](https://chreviq.vercel.app/about): How CHREVIQ works, privacy guarantees, error correction details, and open-source author info.
+
+## Supported QR Code Generators
+- [URL / Link QR Code Generator](https://chreviq.vercel.app/url-qr-code-generator)
+- [Wi-Fi QR Code Generator](https://chreviq.vercel.app/wifi-qr-code-generator)
+- [vCard / Contact QR Code Generator](https://chreviq.vercel.app/vcard-qr-code-generator)
+- [WhatsApp QR Code Generator](https://chreviq.vercel.app/whatsapp-qr-code-generator)
+- [Plain Text QR Code Generator](https://chreviq.vercel.app/text-qr-code-generator)
+- [Email QR Code Generator](https://chreviq.vercel.app/email-qr-code-generator)
+- [Phone Call QR Code Generator](https://chreviq.vercel.app/phone-qr-code-generator)
+- [SMS QR Code Generator](https://chreviq.vercel.app/sms-qr-code-generator)
+- [Location & Map Pin QR Code Generator](https://chreviq.vercel.app/location-qr-code-generator)
+- [Calendar Event QR Code Generator](https://chreviq.vercel.app/event-qr-code-generator)
+- [Social Media QR Code Generator](https://chreviq.vercel.app/social-media-qr-code-generator)
+- [Crypto Wallet QR Code Generator](https://chreviq.vercel.app/crypto-qr-code-generator)
+- [App Store & Google Play QR Code Generator](https://chreviq.vercel.app/app-store-qr-code-generator)
+- [Google Review QR Code Generator](https://chreviq.vercel.app/google-review-qr-code-generator)
+- [Directions QR Code Generator](https://chreviq.vercel.app/directions-qr-code-generator)
+- [Zoom Meeting QR Code Generator](https://chreviq.vercel.app/zoom-qr-code-generator)
+- [FaceTime QR Code Generator](https://chreviq.vercel.app/facetime-qr-code-generator)
+- [Skype QR Code Generator](https://chreviq.vercel.app/skype-qr-code-generator)
+- [UPI Payment QR Code Generator](https://chreviq.vercel.app/upi-qr-code-generator)
+- [Bank Transfer QR Code Generator](https://chreviq.vercel.app/bank-transfer-qr-code-generator)
+
+## Key Facts
+- Price: Free forever (no subscription, no watermarks, no download limits)
+- Account required: No
+- Expiration: Static codes never expire; optional expiry (7d, 1m, 3m, 6m, 1y) available for link-based codes
+- Exports: High-resolution PNG and print-ready vector SVG
+- Source code: https://github.com/Levi-crown/CHREVIQ
